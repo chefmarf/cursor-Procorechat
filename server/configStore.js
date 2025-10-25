@@ -9,7 +9,8 @@ const DEFAULT_CONFIG = {
   redirectUri: '',
   baseAuthUrl: 'https://login.procore.com',
   baseApiUrl: 'https://api.procore.com',
-  scope: 'public_api'
+  scope: 'public_api',
+  companyId: ''
 };
 
 function ensureConfigFile() {
@@ -43,7 +44,8 @@ function getConfigSafe() {
     redirectUri: cfg.redirectUri || '',
     baseAuthUrl: cfg.baseAuthUrl,
     baseApiUrl: cfg.baseApiUrl,
-    scope: cfg.scope || ''
+    scope: cfg.scope || '',
+    companyId: cfg.companyId || ''
   };
 }
 

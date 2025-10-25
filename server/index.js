@@ -45,7 +45,7 @@ app.get('/api/config', (req, res) => {
 });
 
 app.post('/api/config', (req, res) => {
-  const { clientId, clientSecret, redirectUri, baseAuthUrl, baseApiUrl, scope } = req.body || {};
+  const { clientId, clientSecret, redirectUri, baseAuthUrl, baseApiUrl, scope, companyId } = req.body || {};
   const update = {};
   if (typeof clientId === 'string') update.clientId = clientId.trim();
   if (typeof clientSecret === 'string') update.clientSecret = clientSecret.trim();
@@ -53,6 +53,7 @@ app.post('/api/config', (req, res) => {
   if (typeof baseAuthUrl === 'string') update.baseAuthUrl = baseAuthUrl.trim();
   if (typeof baseApiUrl === 'string') update.baseApiUrl = baseApiUrl.trim();
   if (typeof scope === 'string') update.scope = scope.trim();
+  if (typeof companyId === 'string') update.companyId = companyId.trim();
 
   const merged = writeConfig(update);
   const safe = getConfigSafe();
@@ -204,7 +205,9 @@ app.all('/api/procore/*', ensureAuth, async (req, res) => {
       headers: {
         Authorization: `${req.session.tokens.token_type || 'Bearer'} ${req.session.tokens.access_token}`,
         Accept: req.headers['accept'] || 'application/json',
-        'Content-Type': req.headers['content-type'] || 'application/json'
+        'Content-Type': req.headers['content-type'] || 'application/json',
+        // Optional Procore company scoping
+        ...(readConfig().companyId ? { 'Procore-Company-Id': readConfig().companyId } : {})
       },
       validateStatus: () => true
     });

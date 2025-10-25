@@ -49,6 +49,7 @@ async function loadConfig() {
     $('#baseAuthUrl').value = cfg.baseAuthUrl || 'https://login.procore.com';
     $('#baseApiUrl').value = cfg.baseApiUrl || 'https://api.procore.com';
     $('#scope').value = cfg.scope || 'public_api';
+    $('#companyId').value = cfg.companyId || '';
     $('#redirectUri').value = cfg.redirectUri || '';
     $('#secret-note').textContent = cfg.hasClientSecret ? 'Client secret is set' : 'Client secret is not set';
   } catch (e) {
@@ -127,6 +128,7 @@ async function main() {
       baseAuthUrl: $('#baseAuthUrl').value.trim(),
       baseApiUrl: $('#baseApiUrl').value.trim(),
       scope: $('#scope').value.trim(),
+      companyId: $('#companyId').value.trim(),
       redirectUri: $('#redirectUri').value.trim()
     };
     const saved = await jsonFetch('/api/config', { method: 'POST', body: JSON.stringify(payload) });
